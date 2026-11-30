@@ -12,7 +12,9 @@ Yeez runs as scheduled tasks in the buyer's AI app, each with a clear job: Learn
 | 4c | **Social build** (`/yeez:social build`) | Render every card and reel, check every image | The written queue | Rendered media |
 | 4d | **Social post** (`/yeez:social post`) | Schedule every post natively on Facebook and Instagram, and every pin with Pinterest's own scheduler in the browser | Built items | Scheduled posts, recorded on the dashboard; scheduled pins logged in the Yeez folder |
 | Hourly, daytime | **Social now** (`/yeez:social now`) | Post stories and Instagram items at their times (they can't be scheduled ahead), and schedule pins that were waiting for room in Pinterest's schedule | Today's built queue | Those items posted; only created when the buyer has stories, Instagram or more pins a day than Pinterest holds at once |
+| 4e | **Shorts** (`/yeez:shorts`) | The day's short-form video scripts: ideas ranked, hooks scored, scripts timed beat by beat | `yeez-work/shorts/profile.json` (if missing: run `/yeez:shorts setup`); the day's headlines and articles help | `yeez-work/shorts/<date>.md`, the scripts to film |
 | 5 | **Newsletter** (`/yeez:newsletter`, on send days) | The next issue from the best stories | Newsletter settings; the day's articles | A finished issue (beehiiv draft via API, or ready to paste) |
+| Mondays, before Shorts | **Shorts learn** (`/yeez:shorts learn`) | Grade the videos posted from Yeez scripts; update the buyer's video rules | The buyer's video accounts | `results.csv` and updated `rules.md` in `yeez-work/shorts/` |
 | Mondays, after Learn | **Weekly review** (`/yeez:review`) | Deep views review against the buyer's goal, small headline tuning, the options for the buyer to pick from, days on plan | The week's numbers (runs Learn's weekly mode itself), `yeez-work/goals.json`, `yeez-work/tests.json` | Learned headline rules, the review in `yeez-work/reviews/`, test results; big changes only when the buyer picks one |
 
 `/yeez:run` runs the whole chain in one session, for apps that can only schedule one task or when the buyer wants to run it all now.
@@ -25,6 +27,7 @@ Set up in setup's last step. **Learn runs at 2:00 PM** in the buyer's timezone (
 - **Headlines:** 10 minutes plus 1 minute per article across all sites.
 - **Articles:** 3 minutes per article across all sites, plus 20 minutes. One Articles task handles every site's articles, however many there are. Add 20 minutes per site that has search articles on (the Articles task writes one search article at the end; `get_search_ideas` says which sites).
 - **Social:** learn 5 minutes per Page plus 5; write 5 minutes per Page plus 10; build 4 minutes per Page plus 2 per reel; post 3 minutes per Page plus 5. Under 3 Pages, one `/yeez:social` task (all four steps) is fine: give it 15 minutes per Page plus 15.
+- **Shorts:** 10 minutes plus 5 per script. Shorts learn (Mondays): 20 minutes, any time before Shorts.
 - **Newsletter:** 20 minutes, only on the day before each send day.
 - **Weekly review:** Monday, after Learn has finished: Learn's start time plus 30 minutes per site, plus 15 minutes (one site: 2:45 PM; three sites: 3:45 PM). Give it 45 minutes before Headlines, so the week's rules are updated before the night's headlines.
 

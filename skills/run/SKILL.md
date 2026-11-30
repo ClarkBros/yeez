@@ -12,11 +12,13 @@ Read [../core/rules.md](../core/rules.md) first. This runs the whole chain from 
 1c. **On Mondays** (in the buyer's timezone), follow the **review** skill now, before any headlines, so this week's headlines use the updated rules.
 2. For each connected site from `list_sites`, follow the **headlines** skill, then the **articles** skill.
 3. If any Facebook Page or Instagram account is connected (`list_social_accounts`), or `yeez-work/social/pinterest.json` exists, follow the **social** skill (all of learn, write, build and post) for tomorrow's posts and pins. Stories and Instagram items wait for their times; if the buyer has no social now task, say so once in the summary.
+3a. If `yeez-work/shorts/profile.json` exists, follow the **shorts** skill for the day's video scripts (on Mondays, its learn mode first).
 3b. If a site has search articles left this week (`get_search_ideas` → `left_this_week`), follow the **search** skill for one of them, and list anything waiting for the buyer's approval at the top of the summary.
 4. If any site's newsletter sends tomorrow (`list_newsletters`), follow the **newsletter** skill for those sites' issues.
 4b. Call `get_day_status`. If any site isn't complete, follow its `next` until `all_complete` is true.
 5. Finish with one short summary per site and account (start with each site's count, e.g. "10 of 10"):
    - articles and posts scheduled, with times
+   - the day's video scripts (titles and hooks) and where the doc is
    - anything held, and why
    - on Mondays, the weekly review highlights and days on plan
    - the review links: the site's `/wp-admin/edit.php?post_status=future` page, and `list_social_queue` for posts

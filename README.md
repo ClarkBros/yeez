@@ -44,6 +44,7 @@ then connect the app to `https://yeez.ai/api/mcp` (your account page shows the c
 | `/yeez:scheduled` | What's queued to publish, with edit links | Available |
 | `/yeez:help` | What Yeez can do and where your setup stands | Available |
 | `/yeez:social` | (`learn`, `write`, `build`, `post`, `now`) Writes, renders and posts news image cards, text image cards, gradient posts, stories and reels (over your own footage and music) for Facebook and Instagram, learning from each account's winners | Available |
+| `/yeez:shorts` | (`setup`, `learn`) Writes the day's short-form video scripts for Shorts, TikTok and Reels: many ideas ranked, 5–10 hooks scored per idea, each script timed beat by beat with on-screen text and shots, built on what thousands of viral short-form transcripts have in common, and learning every week from how your posted videos did | Available |
 | `/yeez:dm` | Comment-to-DM: a keyword comment gets a private message with your link | Available |
 | `/yeez:newsletter` | Builds the issue from the day's best story; creates the beehiiv draft or a copy-ready page | Available |
 | `/yeez:offers` | Offers, tracked links and the earnings report | Available |
