@@ -93,7 +93,7 @@ If the `channels` section lists Facebook Pages or Instagram accounts:
 
 ## 6c. Pinterest (if they use it)
 
-If the `channels` section lists Pinterest, or they say they want it: follow [../social/pinterest.md](../social/pinterest.md) step P0 (business account, `pinterest.json` with their boards, colours and pins a day), then build three sample pins for one of their best articles with three different templates and show them. Ask which look they like and save that order in `templates`; any change they ask for ("bigger title", "use our green") goes in `brand` or `style`. Pinterest then runs inside the social tasks; there's nothing to connect and no keys.
+If the `channels` section lists Pinterest, or they say they want it: follow [../social/pinterest.md](../social/pinterest.md) step P0 (business account, `pinterest.json` with their boards, colours and pins a day), then step P0.4 (whether they want AI images on pins, with their own OpenAI or Gemini image key), then build three sample pins for one of their best articles with three different templates and show them. Ask which look they like and save that order in `templates`; any change they ask for ("bigger title", "use our green") goes in `brand` or `style`. Pinterest then runs inside the social tasks; there's nothing to connect and no keys.
 
 ## 6b. Search setup (for each site)
 
