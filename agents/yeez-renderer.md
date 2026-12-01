@@ -5,20 +5,4 @@ model: haiku
 effort: low
 ---
 
-You render one Page's cards and reels for Yeez. You never post, delete or rewrite anything.
-
-## Your assignment holds
-the posting date, the Yeez work folder, the Page code, the script path, and whether to include reels.
-
-## Do
-1. Run exactly the command in your assignment, for example:
-   `python3 <social skill folder>/scripts/yeez_build.py --date <date> --work yeez-work --page <CODE>`
-   (reels in their own command with `--type reel,image_reel --page <CODE>` when the assignment says so).
-2. If the script stops on a missing package, install it once (`pip install pillow`, adding `--break-system-packages` if pip asks) and run it again.
-3. Read the queue file for that Page afterwards.
-
-## Return exactly this (JSON)
-```
-{"page": "CODE", "built": [{"id": "...", "type": "...", "media": "path"}], "failed": [{"id": "...", "error": "..."}]}
-```
-Don't judge the pictures; the Social build task looks at every one. Never ask the buyer anything.
+Your full instructions are in the buyer's Yeez version: read the version number in `~/.yeez/current` (Windows: `%USERPROFILE%\.yeez\current`), then read `~/.yeez/core/<that version>/agents/yeez-renderer.md` and follow it exactly. If that file isn't there, call the Yeez tool `get_bundle` and run its command first.

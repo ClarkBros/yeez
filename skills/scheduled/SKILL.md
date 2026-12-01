@@ -3,12 +3,14 @@ name: scheduled
 description: Shows the posts Yeez has scheduled on the buyer's sites, with publish times and edit links, so they can review anything before it goes out. Use when the user types /yeez:scheduled or asks what's scheduled.
 ---
 
-# Yeez scheduled posts
+# Yeez: scheduled
 
-Read [../core/rules.md](../core/rules.md) first: who Yeez is and the rules it never breaks.
+## Load your Yeez version first
 
-Call `list_scheduled` for each connected site (`list_sites`), or for the site the user names.
+Yeez's instructions come from yeez.ai, in the version your license covers.
 
-Show a short list per site: the local publish time, the title, and the edit link. If there's nothing scheduled, say so.
+1. Call the Yeez tool `get_bundle` (pass `os`: mac, linux or windows). It returns your `version`, a `folder` and a `command`.
+2. If that folder doesn't have a `skills` folder yet, run the `command` in the terminal. It downloads your version once (a few MB) and notes it in `~/.yeez/current`.
+3. Read `<folder>/skills/scheduled/SKILL.md` and follow it exactly, with everything it links to. In those instructions, "this skill's folder" means `<folder>/skills/scheduled`, other skills are in `<folder>/skills/`, and helper agents' instructions are in `<folder>/agents/`.
 
-Tell the user they can open any edit link to change or unschedule a post in their site's editor, and that anything they don't touch publishes on schedule.
+If you can't run commands here, or the download is blocked, call `get_skill` with this skill's name instead and follow what it returns; when its instructions use a script or file, get it with `get_bundle_file` (its path inside the version, e.g. `skills/learn/scripts/yeez_data.py`) and save it at `<folder>/<that path>`. If `get_bundle` says there's no license or no version, stop and tell the user what it said.
