@@ -20,7 +20,7 @@ Modes:
 
 ## Where the numbers live
 
-Every number stays in the buyer's own **Yeez folder** on their computer (`yeez-work/data/`), never on yeez.ai. The scripts in this skill's `scripts/` folder do the work:
+The full numbers live in the buyer's own **Yeez folder** on their computer (`yeez-work/data/`). The scripts in this skill's `scripts/` folder do the work:
 - `scripts/newsbreak-pull.js`: runs in the logged-in NewsBreak tab and downloads every article and the daily totals as two files.
 - `scripts/yeez_data.py ingest FILE… --site SITE --platform PLATFORM`: folds any pulled file or export into the folder (re-pulls refresh views, never duplicate).
 - `scripts/yeez_data.py report --site SITE [--veins veins.json]`: the analysis.
@@ -28,7 +28,7 @@ Every number stays in the buyer's own **Yeez folder** on their computer (`yeez-w
 
 Run them from the buyer's Yeez work folder (the parent of `yeez-work`), or set `YEEZ_WORK` to it. Apps that can't run scripts or drive a browser (ChatGPT in the browser, grok.com) can't do this skill: tell the buyer to run it from the Claude desktop app or the ChatGPT desktop app (Codex) once a week, and carry on with the saved profile.
 
-After each platform is folded in, call `log_data_pull` with the site, platform and article count (counts only).
+After each platform is folded in, call `log_data_pull` with the site, platform, article count and the `weekly` block from the ingest output.
 
 ## 1. See what's there
 

@@ -42,10 +42,6 @@ This review is only worth anything if the analysis is complete. Hold yourself to
 - **Never invent numbers.** If a platform couldn't be pulled, say which and carry on with the rest.
 - End the review with a short **"What I checked"** line: platforms pulled and how fresh, posts read, shapes, veins, rules and tests checked, and how many outside-the-box ideas you checked (step 4k). If any count is lower than it should be, go back and finish before reporting.
 
-## 0. The plan
-
-Call `guarantee_status`. It returns their plan (articles a day per site), today's Learn pull and articles, and plan days so far (`plan_days` of `plan_days_needed`). Earnings and content costs aren't tracked; they're only sent with documents if the buyer ever claims.
-
 ## 1. The goal
 
 Read `yeez-work/goals.json`. Each site needs a goal before the review can tell anyone whether things are on track:
@@ -169,10 +165,10 @@ Then tell the buyer in the chat, short and plain:
 - The running test's result and your call.
 - Repairs, if any, and what they need to do.
 - The options for their biggest site (or the site furthest from its goal), numbered, with your pick marked. Other sites: their top option in one line each.
-- Their plan: days on plan so far, and anything that kept Learn or the articles from running (from `guarantee_status`).
+- Anything that kept Learn or the articles from running this week.
 - One closing line: "Pick a number to start that test, ask me anything about your numbers, or tell me what you want to try. The full review is in your Yeez folder: reviews/<file>."
 
-When this runs as a scheduled task with nobody watching, never stop to ask. Do steps 0 to 7, apply only step 5, and put anything the buyer must do (set a goal, log in somewhere, pick an option) at the top.
+When this runs as a scheduled task with nobody watching, never stop to ask. Do steps 1 to 7, apply only step 5, and put anything the buyer must do (set a goal, log in somewhere, pick an option) at the top.
 
 ## 8. Talking it through
 

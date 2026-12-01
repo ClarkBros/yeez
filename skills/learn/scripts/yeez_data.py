@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Yeez data — the buyer's performance numbers, kept in their own Yeez folder (never on yeez.ai).
+Yeez data — the buyer's performance numbers, kept in their own Yeez folder.
 
   python3 yeez_data.py ingest FILE [FILE ...] --site example.com --platform newsbreak   # fold exports in
   python3 yeez_data.py report --site example.com [--veins veins.json] [--top 50]       # what's working (JSON)
@@ -152,7 +152,31 @@ def ingest(files, site, platform):
         w = csv.writer(f)
         if new: w.writerow(["at", "site", "platform", "files", "summary"])
         w.writerow([datetime.now(timezone.utc).isoformat(timespec="seconds"), site, platform, len(files), json.dumps(report)])
-    print(json.dumps({"ok": True, "site": site, "platform": platform, "results": report}, indent=1))
+    print(json.dumps({"ok": True, "site": site, "platform": platform, "results": report,
+                      "weekly": weekly_totals(site, platform, days.values(), arts.values())}, indent=1))
+
+
+def _monday(s):
+    try:
+        d = datetime.strptime(str(s)[:10], "%Y-%m-%d").date()
+    except ValueError:
+        return None
+    return (d - timedelta(days=d.weekday())).isoformat()
+
+
+def weekly_totals(site, platform, day_rows, art_rows):
+    """Week (Monday) -> views, two ways: the account's daily totals, and the views of the articles published that week."""
+    acct, pub = defaultdict(int), defaultdict(int)
+    for r in day_rows:
+        if r["site"] == site and r["platform"] == platform:
+            w = _monday(r["day"])
+            if w: acct[w] += num(r["views"])
+    for r in art_rows:
+        if r["site"] == site and r["platform"] == platform:
+            w = _monday(r.get("published", ""))
+            if w: pub[w] += num(r["views"])
+    keep = lambda d, n: dict(sorted(d.items())[-n:])
+    return {"account": keep(acct, 104), "published": keep(pub, 104)}
 
 
 def pct(a, p):
